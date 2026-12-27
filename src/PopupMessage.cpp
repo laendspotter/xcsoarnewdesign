@@ -2,6 +2,9 @@
 // Copyright The XCSoar Project
 
 #include "PopupMessage.hpp"
+#include "ui/canvas/Brush.hpp"
+#include "Look/Colors.hpp"
+#include "Asset.hpp"
 #include "ui/window/SingleWindow.hpp"
 #include "Screen/Layout.hpp"
 #include "ui/canvas/Canvas.hpp"
@@ -111,16 +114,27 @@ PopupMessage::OnMouseDown([[maybe_unused]] PixelPoint p) noexcept
 void
 PopupMessage::OnPaint(Canvas &canvas) noexcept
 {
-  canvas.Clear(look.dark_mode ? look.background_color : COLOR_WHITE);
-
   auto rc = GetClientRect();
-  canvas.DrawOutlineRectangle(rc,
-                              look.dark_mode ? COLOR_GRAY : COLOR_BLACK);
-
   const int padding = Layout::GetTextPadding();
-  rc.Grow(-padding);
 
-  canvas.SetTextColor(look.text_color);
+  if (HasColors() && !IsDithered()) {
+    /* a dark floating note, rounded like the rest of the design */
+    PixelRect card = rc;
+    card.Grow(-padding);
+    canvas.SelectNullPen();
+    canvas.Select(Brush{COLOR_DARK_THEME_BUTTON});
+    const unsigned diameter = Layout::Scale(12);
+    canvas.DrawRoundRectangle(card, {diameter, diameter});
+    canvas.SetTextColor(COLOR_WHITE);
+  } else {
+    canvas.Clear(look.dark_mode ? look.background_color : COLOR_WHITE);
+    canvas.DrawOutlineRectangle(rc,
+                                look.dark_mode ? COLOR_GRAY : COLOR_BLACK);
+    canvas.SetTextColor(look.text_color);
+  }
+
+  rc.Grow(-2 * padding, -padding);
+
   canvas.SetBackgroundTransparent();
   canvas.Select(look.text_font);
 
@@ -152,8 +166,10 @@ PixelRect
 PopupMessage::GetRect() const noexcept
 {
   const unsigned width = CalculateWidth();
-  const unsigned height = renderer.GetHeight(look.text_font, width, text)
-    + 2 * Layout::GetTextPadding();
+  const unsigned height = renderer.GetHeight(look.text_font,
+                                           width - 4 * Layout::GetTextPadding(),
+                                           text)
+    + 4 * Layout::GetTextPadding();
 
   return GetRect({width, height});
 }

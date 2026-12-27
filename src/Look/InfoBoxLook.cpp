@@ -111,7 +111,7 @@ InfoBoxLook::ReinitialiseLayout(unsigned width, unsigned scale_title_font)
     std::min(width, (width * scale_title_font) / 100U);
   AutoSizeFont(title_font_d,
                AutoSizeTargetWidth(title_width),
-               "1234567890A");
+               card_style ? "1234567890ABC" : "1234567890A");
 
   title_font.Load(title_font_d);
   title_font_bold.Load(title_font_d.WithBold(true));
@@ -120,7 +120,8 @@ InfoBoxLook::ReinitialiseLayout(unsigned width, unsigned scale_title_font)
                                                     * 2u / 3u, 7u)));
 
   FontDescription value_font_d(10, true);
-  AutoSizeFont(value_font_d, AutoSizeTargetWidth(width), "1234m");
+  AutoSizeFont(value_font_d, AutoSizeTargetWidth(width),
+               card_style ? "123m" : "1234m");
   value_font.Load(value_font_d);
 
   FontDescription small_value_font_d(10);
