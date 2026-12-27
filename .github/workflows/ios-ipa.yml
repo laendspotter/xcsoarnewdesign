@@ -1,0 +1,54 @@
+name: iOS IPA
+
+# Builds an unsigned IPA for sideloading (Sideloadly, AltStore).
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/epic-ritchie-ykcsjj
+    paths:
+      - '.github/workflows/ios-ipa.yml'
+      - 'src/**'
+      - 'Data/**'
+      - 'build/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Cache third-party libraries
+        uses: actions/cache@v6
+        with:
+          key: ipa-thirdparty-${{ hashFiles('build/thirdparty.py', 'build/python/build/*.py', 'build/thirdparty.mk', 'build/targets.mk', 'lib/**/patches/**') }}
+          path: output/IOS64/lib
+
+      - name: Install dependencies
+        run: |
+          ./ide/provisioning/install-darwin-packages.sh BASE
+          ./ide/provisioning/install-darwin-packages.sh IOS
+
+      - name: Build IPA
+        run: |
+          gmake -j$(sysctl -n hw.ncpu) TARGET=IOS64 DEBUG=n V=2 \
+            IOS_APP_BUNDLE_IDENTIFIER=de.xcsoarneu.app \
+            IOS_APP_DISPLAY_NAME="XCSoar Neu" \
+            ipa
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: XCSoar-Neu-ipa
+          path: output/IOS64/xcsoar.ipa
+          if-no-files-found: error
