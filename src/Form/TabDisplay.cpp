@@ -230,9 +230,12 @@ TabDisplay::OnResize(PixelSize new_size) noexcept
 void
 TabDisplay::OnPaint(Canvas &canvas) noexcept
 {
-  canvas.Clear(look.dark_mode
-               ? DarkColor(look.background_color)
-               : COLOR_BLACK);
+  if (HasColors() && !IsDithered())
+    canvas.Clear(look.background_color);
+  else
+    canvas.Clear(look.dark_mode
+                 ? DarkColor(look.background_color)
+                 : COLOR_BLACK);
 
   const bool is_focused = !HasCursorKeys() || HasFocus();
 

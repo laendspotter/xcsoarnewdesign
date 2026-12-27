@@ -2,6 +2,7 @@
 // Copyright The XCSoar Project
 
 #include "Form/Edit.hpp"
+#include "Look/Colors.hpp"
 #include "Look/DialogLook.hpp"
 #include "DataField/Base.hpp"
 #include "ui/canvas/Canvas.hpp"
@@ -387,12 +388,20 @@ WndProperty::OnPaint(Canvas &canvas) noexcept
     text_color = look.dark_mode ? COLOR_INVERSE_RED : COLOR_RED;
 
   if (!visible_edit_rc.IsEmpty()) {
-    canvas.DrawFilledRectangle(visible_edit_rc, background_color);
+    if (HasColors() && !IsDithered()) {
+      canvas.Select(Brush{background_color});
+      canvas.Select(Pen(Layout::ScaleFinePenWidth(1),
+                        look.dark_mode ? COLOR_GRAY : COLOR_CARD_GAP));
+      const unsigned diameter = Layout::Scale(8);
+      canvas.DrawRoundRectangle(visible_edit_rc, {diameter, diameter});
+    } else {
+      canvas.DrawFilledRectangle(visible_edit_rc, background_color);
 
-    canvas.SelectHollowBrush();
-    canvas.Select(Pen(Layout::ScaleFinePenWidth(1),
-                      look.ReadOnlyValueBorderColor()));
-    canvas.DrawRectangle(visible_edit_rc);
+      canvas.SelectHollowBrush();
+      canvas.Select(Pen(Layout::ScaleFinePenWidth(1),
+                        look.ReadOnlyValueBorderColor()));
+      canvas.DrawRectangle(visible_edit_rc);
+    }
   }
 
   if (!value.empty() && !visible_edit_rc.IsEmpty()) {

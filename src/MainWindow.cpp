@@ -636,8 +636,14 @@ MainWindow::LayoutHudElements() noexcept
   ReinitialiseLayout_flarm(infobox_area_rc, InfoBoxManager::layout);
   ReinitialiseLayoutTA(infobox_area_rc, InfoBoxManager::layout);
 
-  if (popup != nullptr)
-    popup->UpdateLayout(hud_rc);
+  if (popup != nullptr) {
+    /* messages must not cover the menu buttons in the top right corner */
+    PixelRect popup_rc = hud_rc;
+    if (widget == nullptr && map != nullptr &&
+        PageActions::AllowMapOverlayButtons())
+      popup_rc.right -= GetMapOverlayTopRightWidth(hud_rc);
+    popup->UpdateLayout(popup_rc);
+  }
 }
 
 void

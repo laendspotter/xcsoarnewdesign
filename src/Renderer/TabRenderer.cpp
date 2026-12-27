@@ -6,6 +6,7 @@
 #include "ui/canvas/Icon.hpp"
 #include "Look/DialogLook.hpp"
 #include "Screen/Layout.hpp"
+#include "Asset.hpp"
 
 void
 TabRenderer::Draw(Canvas &canvas, const PixelRect &rc,
@@ -13,9 +14,20 @@ TabRenderer::Draw(Canvas &canvas, const PixelRect &rc,
                   const char *caption, const MaskedIcon *icon,
                   bool focused, bool pressed, bool selected) const noexcept
 {
-  canvas.DrawFilledRectangle(rc,
-                             look.list.GetBackgroundColor(selected, focused,
-                                                          pressed));
+  const Color background =
+    look.list.GetBackgroundColor(selected, focused, pressed);
+
+  if (HasColors() && !IsDithered()) {
+    canvas.DrawFilledRectangle(rc, look.background_color);
+
+    PixelRect card = rc;
+    card.Grow(-int(Layout::Scale(1)));
+    canvas.SelectNullPen();
+    canvas.Select(Brush{background});
+    const unsigned diameter = Layout::Scale(10);
+    canvas.DrawRoundRectangle(card, {diameter, diameter});
+  } else
+    canvas.DrawFilledRectangle(rc, background);
 
   canvas.Select(*look.button.font);
   canvas.SetTextColor(look.list.GetTextColor(selected, focused, pressed));

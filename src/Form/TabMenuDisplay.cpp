@@ -369,9 +369,13 @@ TabMenuDisplay::PaintMainMenuBorder(Canvas &canvas) const noexcept
   rc.bottom = GetMainMenuButtonSize(GetNumMainMenuItems() - 1).bottom;
   rc.Grow(GetTabLineHeight());
 
-  canvas.DrawFilledRectangle(rc, look.dark_mode
-                             ? DarkColor(look.background_color)
-                             : COLOR_BLACK);
+  /* the colour tiles need no black frame around them */
+  if (HasColors() && !IsDithered())
+    canvas.DrawFilledRectangle(rc, look.background_color);
+  else
+    canvas.DrawFilledRectangle(rc, look.dark_mode
+                               ? DarkColor(look.background_color)
+                               : COLOR_BLACK);
 }
 
 inline void
@@ -404,9 +408,13 @@ TabMenuDisplay::PaintSubMenuBorder(Canvas &canvas,
   rc.bottom = GetSubMenuButtonSize(main_button.last_page_index).bottom;
   rc.Grow(GetTabLineHeight());
 
-  canvas.DrawFilledRectangle(rc, look.dark_mode
-                             ? DarkColor(look.background_color)
-                             : COLOR_BLACK);
+  /* the colour tiles need no black frame around them */
+  if (HasColors() && !IsDithered())
+    canvas.DrawFilledRectangle(rc, look.background_color);
+  else
+    canvas.DrawFilledRectangle(rc, look.dark_mode
+                               ? DarkColor(look.background_color)
+                               : COLOR_BLACK);
 }
 
 inline void
