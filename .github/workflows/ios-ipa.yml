@@ -14,7 +14,7 @@ on:
       - 'build/**'
 
 permissions:
-  contents: read
+  contents: write # publishes the release
 
 concurrency:
   group: ios-ipa-${{ github.ref }}
@@ -52,3 +52,14 @@ jobs:
           name: XCSoar-Neu-ipa
           path: output/IOS64/xcsoar.ipa
           if-no-files-found: error
+
+      - name: Publish as release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp output/IOS64/xcsoar.ipa XCSoar-Neu.ipa
+          gh release delete ios-latest --yes --cleanup-tag || true
+          gh release create ios-latest XCSoar-Neu.ipa \
+            --target "$GITHUB_SHA" --latest \
+            --title "XCSoar Neu (iOS)" \
+            --notes "Unsignierte IPA zum Sideloaden (Sideloadly/AltStore). Basis XCSoar 7.47.1, inoffizieller Build, auf keinem Gerät getestet. Quellcode: dieser Tag (GPL-2.0)."
