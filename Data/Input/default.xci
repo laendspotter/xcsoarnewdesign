@@ -678,8 +678,8 @@ mode=Nav1
 type=key
 data=APP1
 event=Mode Nav2
-label=Nav\nPage 2/2
-location=1
+label=More
+location=2
 
 mode=Nav1
 type=key
@@ -728,7 +728,7 @@ type=key
 data=ESCAPE
 event=Mode default
 label=Cancel
-location=1
+location=2
 
 mode=Nav2
 type=key
@@ -774,7 +774,7 @@ mode=Display1
 type=key
 data=APP2
 event=Mode Display2
-label=Display\nPage 2/2
+label=More
 location=2
 
 
@@ -877,8 +877,8 @@ mode=Config1
 type=key
 data=APP3
 event=Mode Config2
-label=Config\nPage 2/3
-location=3
+label=More
+location=2
 
 mode=Config1
 type=key
@@ -927,8 +927,8 @@ mode=Config2
 type=key
 data=APP3
 event=Mode Config3
-label=Config\nPage 3/3
-location=3
+label=More
+location=2
 
 mode=Config2
 type=key
@@ -978,7 +978,7 @@ type=key
 data=ESCAPE
 event=Mode default
 label=Cancel
-location=3
+location=2
 
 mode=Config3
 type=key
@@ -1105,8 +1105,8 @@ mode=Info1
 type=key
 data=APP4
 event=Mode Info2
-label=Info\nPage 2/3
-location=4
+label=More
+location=2
 
 mode=Info1
 type=key
@@ -1155,8 +1155,8 @@ mode=Info2
 type=key
 data=APP4
 event=Mode Info3
-label=Info\nPage 3/3
-location=4
+label=More
+location=2
 
 mode=Info2
 type=key
@@ -1206,7 +1206,7 @@ type=key
 data=ESCAPE
 event=Mode default
 label=Cancel
-location=4
+location=2
 
 
 mode=Info3
@@ -1254,38 +1254,54 @@ location=9
 
 mode=Menu
 type=key
+data=0
+event=GotoLookup
+event=Mode default
+label=GoTo$(CheckWaypointFile)
+location=1
+
+mode=Menu
+type=key
+data=0
+event=Setup Alternates
+event=Mode default
+label=Alternates$(CheckWaypointFile)
+location=2
+
+mode=Menu
+type=key
 data=APP1
 event=Mode Nav1
-label=Nav
-location=1
+label=Task
+location=3
+
+mode=Menu
+type=key
+data=0
+event=Setup Basic
+event=Mode default
+label=Flight Setup
+location=4
 
 mode=Menu
 type=key
 data=APP2
 event=Mode Display1
-label=Display
-location=2
-
-mode=Menu
-type=key
-data=APP3
-event=Mode Config1
-label=Config
-location=3
+label=Map
+location=5
 
 mode=Menu
 type=key
 data=APP4
 event=Mode Info1
 label=Info
-location=4
+location=6
 
 mode=Menu
 type=key
-data=9
-event=LockScreen
-event=Mode default
-label=Lock Screen
+data=APP3
+event=Mode Config1
+label=Settings
 location=7
 
 mode=Menu
@@ -1302,6 +1318,84 @@ event=Exit system
 event=Mode default
 label=Quit
 location=9
+
+mode=Config3
+type=key
+data=9
+event=LockScreen
+event=Mode default
+label=Lock Screen
+location=9
+
+mode=Config1
+type=key
+data=0
+event=Mode Menu
+label=Back
+location=1
+
+mode=Config2
+type=key
+data=0
+event=Mode Menu
+label=Back
+location=1
+
+mode=Config3
+type=key
+data=0
+event=Mode Menu
+label=Back
+location=1
+
+mode=Display1
+type=key
+data=0
+event=Mode Menu
+label=Back
+location=1
+
+mode=Display2
+type=key
+data=0
+event=Mode Menu
+label=Back
+location=1
+
+mode=Info1
+type=key
+data=0
+event=Mode Menu
+label=Back
+location=1
+
+mode=Info2
+type=key
+data=0
+event=Mode Menu
+label=Back
+location=1
+
+mode=Info3
+type=key
+data=0
+event=Mode Menu
+label=Back
+location=1
+
+mode=Nav1
+type=key
+data=0
+event=Mode Menu
+label=Back
+location=1
+
+mode=Nav2
+type=key
+data=0
+event=Mode Menu
+label=Back
+location=1
 
 # ----------------------------------
 # mode=default.TA (ThermalAssistant)
