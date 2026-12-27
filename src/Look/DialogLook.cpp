@@ -9,10 +9,6 @@
 
 #include <algorithm>
 
-#ifdef EYE_CANDY
-#include "Resources.hpp"
-#endif
-
 void
 DialogLook::LoadFonts()
 {
@@ -51,10 +47,6 @@ DialogLook::Initialise(bool _dark_mode)
   LoadFonts();
 
   caption.font = &text_font;
-
-#ifdef EYE_CANDY
-  caption.background_bitmap.Load(IDB_DIALOGTITLE);
-#endif
 
   if (dark_mode) {
     caption.text_color = COLOR_WHITE;

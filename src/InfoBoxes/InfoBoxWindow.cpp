@@ -46,6 +46,15 @@ InfoBoxWindow::InfoBoxWindow(ContainerWindow &parent, PixelRect rc,
   Create(parent, rc, style);
 }
 
+bool
+InfoBoxWindow::IsCard() const noexcept
+{
+  /* the other border styles are an explicit choice of the pilot and
+     stay as they are */
+  return look.card_style &&
+    settings.border_style == InfoBoxSettings::BorderStyle::SHADED;
+}
+
 void
 InfoBoxWindow::SetTitle(const char *_title)
 {
@@ -59,7 +68,8 @@ InfoBoxWindow::PaintTitle(Canvas &canvas)
   if (data.title.empty())
     return;
 
-  if (settings.border_style == InfoBoxSettings::BorderStyle::SHADED)
+  if (settings.border_style == InfoBoxSettings::BorderStyle::SHADED &&
+      !look.card_style)
     canvas.DrawFilledRectangle(title_rect, look.caption_background_color);
 
   const bool is_selected = HasFocus() || dragging || force_draw_selector;
@@ -76,6 +86,8 @@ InfoBoxWindow::PaintTitle(Canvas &canvas)
   int halftextwidth = (title_rect.left + title_rect.right - (int)tsize.width) / 2;
   int x = std::max(1, title_rect.left + halftextwidth);
   int y = title_rect.top;
+  if (IsCard())
+    y += Layout::Scale(3);
 
   canvas.TextAutoClipped({x, y}, data.title);
 
@@ -163,6 +175,8 @@ InfoBoxWindow::PaintComment(Canvas &canvas)
   int x = std::max(1,
                    (comment_rect.left + comment_rect.right - (int)tsize.width) / 2);
   int y = comment_rect.top;
+  if (IsCard())
+    y -= Layout::Scale(3);
 
   canvas.TextAutoClipped({x, y}, data.comment);
 }
@@ -180,7 +194,16 @@ InfoBoxWindow::Paint(Canvas &canvas)
   const PixelRect rc = GetClientRect();
   if (settings.border_style == InfoBoxSettings::BorderStyle::GLASS)
     DrawGlassBackground(canvas, rc, background_color);
-  else
+  else if (IsCard()) {
+    canvas.DrawFilledRectangle(rc, look.gap_color);
+
+    PixelRect card = rc;
+    card.Grow(-int(Layout::Scale(2)));
+    canvas.SelectNullPen();
+    canvas.Select(Brush{background_color});
+    const unsigned diameter = Layout::Scale(12);
+    canvas.DrawRoundRectangle(card, {diameter, diameter});
+  } else
     canvas.DrawFilledRectangle(rc, background_color);
 
   PaintLongPressGlow(canvas);
@@ -200,7 +223,7 @@ InfoBoxWindow::Paint(Canvas &canvas)
   PaintComment(canvas);
   PaintValue(canvas, background_color);
 
-  if (border_kind != 0) {
+  if (border_kind != 0 && !IsCard()) {
     canvas.Select(look.border_pen);
 
     const int width = canvas.GetWidth(),

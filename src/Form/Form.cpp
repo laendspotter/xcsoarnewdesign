@@ -435,25 +435,11 @@ WndForm::OnPaint(Canvas &canvas) noexcept
 
     // JMW todo add here icons?
 
-#ifdef EYE_CANDY
-    if (!IsDithered() && is_active) {
-      canvas.SetBackgroundTransparent();
-      canvas.Stretch(title_rect.GetTopLeft(), title_rect.GetSize(),
-                     look.caption.background_bitmap);
-
-      // Draw titlebar text
-      canvas.DrawText(title_rect.GetTopLeft().At(Layout::GetTextPadding(), 0),
-                      caption.c_str());
-    } else {
-#endif
       canvas.SetBackgroundColor(is_active
                                 ? look.caption.background_color
                                 : look.caption.inactive_background_color);
       canvas.DrawOpaqueText(title_rect.GetTopLeft().At(Layout::GetTextPadding(), 0),
                             title_rect, caption.c_str());
-#ifdef EYE_CANDY
-    }
-#endif
   }
 
   if (dragging) {

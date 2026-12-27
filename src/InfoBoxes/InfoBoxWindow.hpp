@@ -93,6 +93,9 @@ class InfoBoxWindow : public LazyPaintWindow
    * Paints the InfoBox title to the given canvas
    * @param canvas The canvas to paint on
    */
+  [[gnu::pure]]
+  bool IsCard() const noexcept;
+
   void PaintTitle(Canvas &canvas);
   /**
    * Paints the InfoBox value to the given canvas

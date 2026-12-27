@@ -40,6 +40,13 @@ InfoBoxLook::Initialise(bool _inverse, bool use_colors,
   value.fg_color = title.fg_color = comment.fg_color =
     inverse ? COLOR_WHITE : COLOR_BLACK;
   background_color = inverse ? COLOR_BLACK : COLOR_WHITE;
+  card_style = HasColors() && !IsDithered();
+  gap_color = inverse ? COLOR_CARD_GAP_DARK : COLOR_CARD_GAP;
+  if (card_style) {
+    if (inverse)
+      background_color = COLOR_CARD_DARK;
+    title.fg_color = inverse ? COLOR_CARD_CAPTION_DARK : COLOR_CARD_CAPTION;
+  }
   caption_background_color = inverse
     ? Color(0x40, 0x40, 0x40)
     : Color(0xe0, 0xe0, 0xe0);

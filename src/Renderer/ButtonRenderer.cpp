@@ -5,6 +5,7 @@
 #include "ui/canvas/Canvas.hpp"
 #include "Screen/Layout.hpp"
 #include "Look/ButtonLook.hpp"
+#include "Asset.hpp"
 #include "util/Macros.hpp"
 
 unsigned
@@ -37,6 +38,19 @@ ButtonFrameRenderer::DrawButton(Canvas &canvas, PixelRect rc,
                                 ButtonState state) const noexcept
 {
   const ButtonLook::StateLook &_look = GetStateLook(look, state);
+
+  if (HasColors() && !IsDithered()) {
+    /* flat button with rounded corners and a gap to its neighbours;
+       monochrome and e-paper screens keep the bevel, which stays
+       readable without colours */
+    PixelRect card = rc;
+    card.Grow(-int(GetMargin()));
+    canvas.SelectNullPen();
+    canvas.Select(Brush{_look.background_color});
+    const unsigned diameter = Layout::VptScale(14);
+    canvas.DrawRoundRectangle(card, {diameter, diameter});
+    return;
+  }
 
   canvas.DrawFilledRectangle(rc, _look.background_color);
 

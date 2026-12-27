@@ -10,36 +10,47 @@ static constexpr Color COLOR_XCSOAR_LIGHT = Color(0xed, 0x90, 0x90);
 static constexpr Color COLOR_XCSOAR = Color(0xd0, 0x17, 0x17);
 static constexpr Color COLOR_XCSOAR_DARK = Color(0x5d, 0x0a, 0x0a);
 #else
-static constexpr Color COLOR_XCSOAR_LIGHT = Color(0xaa, 0xc9, 0xe4);
-static constexpr Color COLOR_XCSOAR = Color(0x3f, 0x76, 0xa8);
-static constexpr Color COLOR_XCSOAR_DARK = Color(0x00, 0x31, 0x5e);
+static constexpr Color COLOR_XCSOAR_LIGHT = Color(0xc3, 0xce, 0xff);
+static constexpr Color COLOR_XCSOAR = Color(0x2f, 0x49, 0xd1);
+static constexpr Color COLOR_XCSOAR_DARK = Color(0x14, 0x1f, 0x7a);
 #endif
 
 /**
  * Dark mode color palette derived from the XCSoar brand color.
  */
 static constexpr Color COLOR_DARK_THEME_BACKGROUND =
-  Color(0x0a, 0x15, 0x1f);
+  Color(0x0e, 0x11, 0x17);
 static constexpr Color COLOR_DARK_THEME_CAPTION =
-  Color(0x10, 0x10, 0x10);
+  Color(0x0e, 0x11, 0x17);
 static constexpr Color COLOR_DARK_THEME_CAPTION_INACTIVE =
   Color(0x30, 0x30, 0x30);
 static constexpr Color COLOR_DARK_THEME_LIST =
-  Color(0x2a, 0x2a, 0x2a);
+  Color(0x17, 0x1b, 0x24);
 static constexpr Color COLOR_DARK_THEME_LIST_SELECTED =
-  Color(0x3a, 0x3a, 0x3a);
+  Color(0x27, 0x2e, 0x3d);
 static constexpr Color COLOR_DARK_THEME_BUTTON =
-  Color(0x1e, 0x33, 0x48);
+  Color(0x23, 0x29, 0x37);
 static constexpr Color COLOR_DARK_THEME_GRADIENT_TOP =
-  Color(0x14, 0x22, 0x32);
+  Color(0x0e, 0x11, 0x17);
 
 /**
- * Light mode dialog background colors (warm parchment tint).
+ * Light mode dialog background colors (cool neutral).
  */
 static constexpr Color COLOR_DIALOG_BACKGROUND =
-  Color(0xe2, 0xdc, 0xbe);
+  Color(0xee, 0xf0, 0xf5);
 static constexpr Color COLOR_DIALOG_GRADIENT_TOP =
-  Color(0xf0, 0xeb, 0xd4);
+  Color(0xee, 0xf0, 0xf5);
+
+/**
+ * Flat card design: InfoBox cards, the gap around them, their
+ * captions and the fill of an idle button.
+ */
+static constexpr Color COLOR_CARD_GAP = Color(0xd5, 0xd9, 0xe3);
+static constexpr Color COLOR_CARD_CAPTION = Color(0x55, 0x5e, 0x72);
+static constexpr Color COLOR_CARD_GAP_DARK = Color(0x05, 0x07, 0x0a);
+static constexpr Color COLOR_CARD_DARK = Color(0x17, 0x1b, 0x24);
+static constexpr Color COLOR_CARD_CAPTION_DARK = Color(0x93, 0x9d, 0xb3);
+static constexpr Color COLOR_FLAT_BUTTON = Color(0xdc, 0xe0, 0xeb);
 
 /**
  * Admonition colors for Markdown rendering.

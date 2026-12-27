@@ -18,6 +18,12 @@ struct InfoBoxLook {
   Pen border_pen;
   Color background_color, focused_background_color, pressed_background_color;
 
+  /** Draw InfoBoxes as rounded cards?  Only on colour screens. */
+  bool card_style;
+
+  /** Colour between the cards. */
+  Color gap_color;
+
   /**
    * The simplified InfoBox cards shown while the InfoBoxes are being
    * arranged (see #InfoBoxArrange).  The backdrop is the dialog
