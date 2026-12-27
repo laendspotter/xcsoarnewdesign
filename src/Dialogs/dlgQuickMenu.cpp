@@ -58,27 +58,37 @@ void
 QuickMenuButtonRenderer::DrawButton(Canvas &canvas, const PixelRect &rc,
                                     ButtonState state) const noexcept
 {
-  // Draw focus rectangle
+  PixelRect card = rc;
+  card.Grow(-int(Layout::GetTextPadding()));
+
+  Color background = look.list.background_color;
+
   switch (state) {
   case ButtonState::PRESSED:
-    canvas.DrawFilledRectangle(rc, look.list.pressed.background_color);
+    background = look.list.pressed.background_color;
     canvas.SetTextColor(look.list.pressed.text_color);
     break;
 
   case ButtonState::FOCUSED:
-    canvas.DrawFilledRectangle(rc, look.focused.background_color);
+    background = look.focused.background_color;
     canvas.SetTextColor(look.focused.text_color);
     break;
 
   case ButtonState::SELECTED:
   case ButtonState::ENABLED:
-    canvas.SetTextColor(look.text_color);
+    canvas.SetTextColor(look.list.text_color);
     break;
 
   case ButtonState::DISABLED:
     canvas.SetTextColor(look.button.disabled.color);
     break;
   }
+
+  /* each entry is a tile, so it is obvious what can be tapped */
+  canvas.SelectNullPen();
+  canvas.Select(Brush{background});
+  const unsigned diameter = Layout::Scale(12);
+  canvas.DrawRoundRectangle(card, {diameter, diameter});
 
   canvas.Select(*look.button.font);
   canvas.SetBackgroundTransparent();
@@ -167,7 +177,7 @@ QuickMenu::Prepare(ContainerWindow &parent, [[maybe_unused]] const PixelRect &rc
 
   row_height =
     std::max(2 * (Layout::GetTextPadding() + font.GetHeight()),
-             Layout::GetMaximumControlHeight());
+             Layout::GetMaximumControlHeight() * 3 / 2);
 
   const PixelRect constrained_grid_rc = CalculateConstrainedGridRect(client_rc);
   auto grid_view = std::make_unique<GridView>();

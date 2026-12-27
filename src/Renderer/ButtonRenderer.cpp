@@ -44,7 +44,11 @@ ButtonFrameRenderer::DrawButton(Canvas &canvas, PixelRect rc,
        monochrome and e-paper screens keep the bevel, which stays
        readable without colours */
     PixelRect card = rc;
-    card.Grow(-int(GetMargin()));
+    /* a pressed button sinks in a little */
+    const unsigned inset = state == ButtonState::PRESSED
+      ? GetMargin() * 3
+      : GetMargin();
+    card.Grow(-int(inset));
     canvas.SelectNullPen();
     canvas.Select(Brush{_look.background_color});
     const unsigned diameter = Layout::VptScale(14);

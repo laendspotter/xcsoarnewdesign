@@ -1359,7 +1359,7 @@ data=0
 event=Setup Basic
 event=Mode default
 label=Flight Setup
-location=1
+location=6
 
 mode=RemoteStick
 type=key
@@ -1367,7 +1367,7 @@ data=0
 event=Setup Wind
 event=Mode default
 label=Wind
-location=2
+location=5
 
 mode=RemoteStick
 type=key
@@ -1375,7 +1375,7 @@ data=0
 event=Setup System
 event=Mode default
 label=Configuration
-location=3
+location=13
 
 mode=RemoteStick
 type=key
@@ -1383,7 +1383,7 @@ data=0
 event=Setup Airspace
 event=Mode default
 label=Airspace$(CheckAirspace)
-location=4
+location=14
 
 mode=RemoteStick
 type=key
@@ -1391,7 +1391,7 @@ data=0
 event=Setup Plane
 event=Mode default
 label=Planes
-location=5
+location=15
 
 mode=RemoteStick
 type=key
@@ -1399,7 +1399,7 @@ data=0
 event=WaypointEditor
 event=Mode default
 label=Waypoint Editor
-location=6
+location=16
 
 # Display toggles (outer functional ring)
 mode=RemoteStick
@@ -1408,7 +1408,7 @@ data=0
 event=DeclutterLabels show
 event=DeclutterLabels toggle
 label=Labels\n$(MapLabelsToggleActionName)
-location=7
+location=17
 
 mode=RemoteStick
 type=key
@@ -1416,21 +1416,21 @@ data=0
 event=SnailTrail show
 event=SnailTrail toggle
 label=Trail\n$(SnailTrailToggleName)
-location=8
+location=18
 
 mode=RemoteStick
 type=key
 data=0
 event=TerrainTopography terrain toggle
 label=Terrain\n$(TerrainToggleActionName)
-location=9
+location=19
 
 mode=RemoteStick
 type=key
 data=0
 event=TerrainTopography topography toggle
 label=Topo.\n$(TopographyToggleActionName)
-location=10
+location=20
 
 mode=RemoteStick
 type=key
@@ -1438,7 +1438,7 @@ data=0
 event=AirspaceLabels show
 event=AirspaceLabels toggle
 label=Airspace Labels\n$(AirspaceLabelsToggleActionName)$(CheckAirspace)
-location=11
+location=21
 
 # Priority 2: Task management (inner ring)
 mode=RemoteStick
@@ -1446,14 +1446,14 @@ type=key
 data=0
 event=AdjustWaypoint previousarm
 label=$(WaypointPreviousArm)
-location=12
+location=22
 
 mode=RemoteStick
 type=key
 data=0
 event=AdjustWaypoint nextarm
 label=$(WaypointNextArm)
-location=13
+location=23
 
 mode=RemoteStick
 type=key
@@ -1461,7 +1461,7 @@ data=0
 event=Calculator
 event=Mode default
 label=Task Manager
-location=14
+location=3
 
 mode=RemoteStick
 type=key
@@ -1469,7 +1469,7 @@ data=0
 event=Mode default
 event=AbortTask toggle
 label=Task\n$(TaskAbortToggleActionName)$(CheckWaypointFile)
-location=15
+location=24
 
 mode=RemoteStick
 type=key
@@ -1479,7 +1479,7 @@ event=StatusMessage Pilot event announced
 event=Logger note PEV
 event=PilotEvent
 label=Pilot Event Announce
-location=16
+location=25
 
 # Priority 1: Most important in-flight buttons (CENTER AREA)
 mode=RemoteStick
@@ -1488,7 +1488,7 @@ data=0
 event=Checklist
 event=Mode default
 label=Checklist
-location=17
+location=12
 
 mode=RemoteStick
 type=key
@@ -1496,28 +1496,28 @@ data=0
 event=Setup Target
 event=Mode default
 label=Target$(CheckTask)$(CheckTaskResumed)
-location=18
+location=26
 
 mode=RemoteStick
 type=key
 data=0
 event=Mode mc
 label=MacCready
-location=19
+location=4
 
 mode=RemoteStick
 type=key
 data=0
 event=AirSpace toggle
 label=Airspace\n$(AirspaceToggleActionName)
-location=20
+location=27
 
 mode=RemoteStick
 type=key
 data=0
 event=Pan on
 label=Pan Mode
-location=21
+location=28
 
 mode=RemoteStick
 type=key
@@ -1525,7 +1525,7 @@ data=0
 event=WaypointDetails select
 event=Mode default
 label=Waypoint List$(CheckWaypointFile)
-location=22
+location=29
 
 mode=RemoteStick
 type=key
@@ -1533,7 +1533,7 @@ data=0
 event=Setup Alternates
 event=Mode default
 label=Alternates$(CheckWaypointFile)
-location=23
+location=2
 
 mode=RemoteStick
 type=key
@@ -1541,7 +1541,7 @@ data=0
 event=AirspaceWarnings
 event=Mode default
 label=Airspace Warnings
-location=24
+location=8
 
 mode=RemoteStick
 type=key
@@ -1549,7 +1549,7 @@ data=0
 event=NearestAirspaceDetails
 event=Mode default
 label=Nearest Airspace$(CheckAirspace)
-location=25
+location=7
 
 # Priority 2: Task management continued (inner ring)
 mode=RemoteStick
@@ -1558,7 +1558,7 @@ data=0
 event=Weather
 event=Mode default
 label=Weather
-location=26
+location=30
 
 mode=RemoteStick
 type=key
@@ -1566,14 +1566,14 @@ data=0
 event=GotoLookup
 event=Mode default
 label=GoTo$(CheckWaypointFile)
-location=27
+location=1
 
 mode=RemoteStick
 type=key
 data=0
 event=FlarmTraffic
 label=FLARM Radar
-location=28
+location=9
 
 mode=RemoteStick
 type=key
@@ -1581,7 +1581,7 @@ data=0
 event=FlarmDetails
 event=Mode default
 label=Traffic
-location=29
+location=31
 
 mode=RemoteStick
 type=key
@@ -1591,7 +1591,7 @@ event=StatusMessage Dropped marker
 event=Logger note Mark
 event=MarkLocation
 label=Marker Drop
-location=30
+location=32
 
 mode=RemoteStick
 type=key
@@ -1599,7 +1599,7 @@ data=0
 event=Zoom auto show
 event=Zoom auto toggle
 label=Zoom\n$(ZoomAutoToggleActionName)
-location=31
+location=33
 
 # Analysis and info screens (outer ring)
 mode=RemoteStick
@@ -1608,7 +1608,7 @@ data=0
 event=Analysis
 event=Mode default
 label=Analysis
-location=32
+location=34
 
 mode=RemoteStick
 type=key
@@ -1616,7 +1616,7 @@ data=0
 event=Status all
 event=Mode default
 label=Status
-location=33
+location=35
 
 mode=RemoteStick
 type=key
@@ -1624,7 +1624,7 @@ data=0
 event=QuickGuide
 event=Mode default
 label=Quick Guide
-location=34
+location=36
 
 mode=RemoteStick
 type=key
@@ -1632,7 +1632,7 @@ data=0
 event=ThermalAssistant
 event=Mode default
 label=Thermal Assistant
-location=35
+location=37
 
 mode=RemoteStick
 type=key
@@ -1640,7 +1640,7 @@ data=0
 event=AirSpace list
 event=Mode default
 label=Airspaces
-location=36
+location=38
 
 # Low priority: System functions (far from center)
 mode=RemoteStick
@@ -1649,14 +1649,14 @@ data=0
 event=Logger show
 event=Logger toggle ask
 label=Logger\n$(LoggerActive)$(CheckLogger)
-location=37
+location=10
 
 mode=RemoteStick
 type=key
 data=0
 event=Logger nmea
 label=NMEA Logger$(CheckLogger)
-location=38
+location=39
 
 mode=RemoteStick
 type=key
@@ -1664,7 +1664,7 @@ data=0
 event=Setup Replay
 event=Mode default
 label=Replay$(CheckReplay)
-location=39
+location=40
 
 mode=RemoteStick
 type=key
@@ -1672,7 +1672,7 @@ data=0
 event=Device list
 event=Mode default
 label=Devices
-location=40
+location=41
 
 mode=RemoteStick
 type=key
@@ -1680,14 +1680,14 @@ data=0
 event=DataManagement
 event=Mode default
 label=Data Management
-location=41
+location=42
 
 mode=RemoteStick
 type=key
 data=0
 event=RepeatStatusMessage
 label=Message Repeat
-location=42
+location=43
 
 mode=RemoteStick
 type=key
@@ -1695,7 +1695,7 @@ data=0
 event=DistanceRings show
 event=DistanceRings toggle
 label=Distance Rings\n$(DistanceRingsToggleActionName)
-location=43
+location=44
 
 mode=RemoteStick
 type=key
@@ -1703,7 +1703,7 @@ data=0
 event=UploadIGCFile
 event=Mode default
 label=Upload Flight$(CheckFlightUpload)
-location=44
+location=11
 
 mode=RemoteStick
 type=key

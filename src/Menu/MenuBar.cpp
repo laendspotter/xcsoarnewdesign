@@ -6,9 +6,14 @@
 #include "ui/window/SingleWindow.hpp"
 #include "Input/InputEvents.hpp"
 #include "Screen/Layout.hpp"
+#include "Asset.hpp"
+#include "Hardware/CPU.hpp"
 
 #include <algorithm>
 #include <cassert>
+
+static constexpr std::chrono::duration<double> SLIDE_DURATION =
+  std::chrono::milliseconds(160);
 
 unsigned
 MenuBar::GetButtonHeight(unsigned screen_height, bool portrait) noexcept
@@ -64,15 +69,15 @@ MenuBar::Button::OnClicked() noexcept
 
 MenuBar::MenuBar(ContainerWindow &parent, const PixelRect &rc,
                  const ButtonLook &_look)
-  :look(_look)
+  :look(_look), area(rc)
 {
   WindowStyle style;
   style.Hide();
   style.Border();
 
   for (unsigned i = 0; i < MAX_BUTTONS; ++i) {
-    PixelRect button_rc = GetButtonPosition(i, rc);
-    buttons[i].Create(parent, look, "", button_rc, style);
+    targets[i] = GetButtonPosition(i, rc);
+    buttons[i].Create(parent, look, "", targets[i], style);
   }
 }
 
@@ -87,6 +92,19 @@ MenuBar::ShowButton(unsigned i, bool enabled, const char *text,
   button.SetMenuCaption(look, text);
   button.SetEnabled(enabled && event > 0);
   button.SetEvent(event);
+
+  /* slide in only buttons which appear now; e-paper and slow CPUs
+     would just smear */
+  if (!button.IsVisible() && !HasEPaper() && !IsSlowCPU()) {
+    if (!slide_timer.IsActive()) {
+      slide_start = std::chrono::steady_clock::now();
+      slide_timer.Schedule(std::chrono::milliseconds(16));
+    }
+
+    sliding[i] = true;
+    button.Move(GetSlidePosition(i, 1));
+  }
+
   button.ShowOnTop();
 }
 
@@ -95,14 +113,72 @@ MenuBar::HideButton(unsigned i)
 {
   assert(i < MAX_BUTTONS);
 
+  if (sliding[i]) {
+    sliding[i] = false;
+    buttons[i].Move(targets[i]);
+  }
+
   buttons[i].Hide();
 }
 
 void
 MenuBar::OnResize(const PixelRect &rc)
 {
-  for (unsigned i = 0; i < MAX_BUTTONS; ++i)
-    buttons[i].Move(GetButtonPosition(i, rc));
+  /* this is called each time the menu is updated; don't cut the
+     animation short if nothing has moved */
+  if (rc.left == area.left && rc.top == area.top &&
+      rc.right == area.right && rc.bottom == area.bottom)
+    return;
+
+  slide_timer.Cancel();
+  area = rc;
+
+  for (unsigned i = 0; i < MAX_BUTTONS; ++i) {
+    sliding[i] = false;
+    targets[i] = GetButtonPosition(i, rc);
+    buttons[i].Move(targets[i]);
+  }
+}
+
+PixelRect
+MenuBar::GetSlidePosition(unsigned i, double remaining) const noexcept
+{
+  PixelRect rc = targets[i];
+  const bool portrait = area.GetHeight() > area.GetWidth();
+
+  if (i >= 5)
+    /* right column */
+    rc.Offset(int(rc.GetWidth() * remaining), 0);
+  else if (portrait)
+    /* bottom row */
+    rc.Offset(0, int(rc.GetHeight() * remaining));
+  else
+    /* left column */
+    rc.Offset(-int(rc.GetWidth() * remaining), 0);
+
+  return rc;
+}
+
+void
+MenuBar::OnSlideTimer() noexcept
+{
+  const double t = std::min(1.0, (std::chrono::steady_clock::now() -
+                                  slide_start) / SLIDE_DURATION);
+
+  /* cubic ease-out */
+  const double remaining = (1 - t) * (1 - t) * (1 - t);
+
+  for (unsigned i = 0; i < MAX_BUTTONS; ++i) {
+    if (!sliding[i])
+      continue;
+
+    buttons[i].Move(GetSlidePosition(i, remaining));
+    if (t >= 1)
+      sliding[i] = false;
+  }
+
+  if (t >= 1)
+    slide_timer.Cancel();
 }
 
 void
@@ -118,11 +194,12 @@ MenuBar::GetRemainingRectAboveBottomButtons(PixelRect rc) const noexcept
 {
   const int bottom = rc.bottom;
 
-  for (const auto &button : buttons) {
-    if (!button.IsVisible())
+  for (unsigned i = 0; i < MAX_BUTTONS; ++i) {
+    if (!buttons[i].IsVisible())
       continue;
 
-    const PixelRect button_rc = button.GetPosition();
+    /* not GetPosition(): the button may still be sliding in */
+    const PixelRect button_rc = targets[i];
     if (button_rc.top < bottom && button_rc.bottom >= bottom)
       rc.bottom = std::min(rc.bottom, button_rc.top);
   }

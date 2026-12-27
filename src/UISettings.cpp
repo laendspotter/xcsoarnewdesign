@@ -29,13 +29,10 @@ UISettings::SetDefaults() noexcept
 
   haptic_feedback = HapticFeedback::DEFAULT;
 
-#ifdef KOBO
+  /* visible from the first start, so nobody has to guess where to tap */
   show_menu_button = true;
-#else
-  show_menu_button = false;
-#endif
-  show_zoom_button = show_menu_button;
-  show_quickmenu_button = HasTouchScreen();
+  show_zoom_button = true;
+  show_quickmenu_button = true;
   maccready_stf_ias = false;
 
 #ifdef KOBO

@@ -4,6 +4,9 @@
 #pragma once
 
 #include "Form/Button.hpp"
+#include "ui/event/PeriodicTimer.hpp"
+
+#include <chrono>
 
 /*
     Menubar button height as a fraction of the screen height
@@ -34,6 +37,18 @@ protected:
 
   Button buttons[MAX_BUTTONS];
   const ButtonLook &look;
+
+  /** Where each button ends up once it has slid in. */
+  PixelRect targets[MAX_BUTTONS];
+
+  /** Which buttons are currently sliding in. */
+  bool sliding[MAX_BUTTONS]{};
+
+  /** The area the buttons are laid out in. */
+  PixelRect area;
+
+  std::chrono::steady_clock::time_point slide_start;
+  UI::PeriodicTimer slide_timer{[this]{ OnSlideTimer(); }};
 
 public:
   /**
@@ -77,4 +92,15 @@ public:
   [[gnu::pure]]
   static unsigned GetButtonHeight(unsigned screen_height,
                                   bool portrait) noexcept;
+
+private:
+  /**
+   * The position of a sliding button.
+   *
+   * @param remaining the part of the way still to go (1 = off screen)
+   */
+  [[gnu::pure]]
+  PixelRect GetSlidePosition(unsigned i, double remaining) const noexcept;
+
+  void OnSlideTimer() noexcept;
 };
