@@ -1,0 +1,76 @@
+name: Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/epic-ritchie-ykcsjj
+    paths:
+      - '.github/workflows/windows.yml'
+      - 'src/**'
+      - 'Data/**'
+      - 'build/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container: debian:trixie-slim
+    timeout-minutes: 150
+    steps:
+      - name: Install checkout dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates zstd
+
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Cache third-party libraries
+        uses: actions/cache@v6
+        with:
+          key: win64-thirdparty-${{ hashFiles('build/thirdparty.py', 'build/python/build/*.py', 'build/thirdparty.mk', 'build/targets.mk', 'lib/**/patches/**') }}
+          path: output/WIN64OPENGL/lib
+
+      - name: Install dependencies
+        run: ./ide/provisioning/install-debian-packages.sh UPDATE BASE LINUX WIN
+
+      - name: Build
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          make -j$(nproc) TARGET=WIN64OPENGL DEBUG=n V=2 everything installer
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: XCSoar-Neu-windows
+          path: output/WIN64OPENGL/bin/XCSoar-*-Installer.exe
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: XCSoar-Neu-windows
+
+      - name: Publish as release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mv XCSoar-*-Installer.exe XCSoar-Neu-Setup.exe
+          gh release delete windows-latest --yes --cleanup-tag || true
+          gh release create windows-latest XCSoar-Neu-Setup.exe \
+            --target "$GITHUB_SHA" \
+            --title "XCSoar Neu (Windows)" \
+            --notes "Inoffizieller Build auf Basis XCSoar 7.47.1, nicht signiert, unter Windows nicht getestet. Quellcode: dieser Tag (GPL-2.0)."
